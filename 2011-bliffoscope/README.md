@@ -1,10 +1,13 @@
 # `2011-bliffoscope`
 
-Data analysis problem - finding bitmap targets in a bitmap field as described
-[here on Stack Overflow](https://stackoverflow.com/questions/14246120/locate-an-ascii-art-image-inside-a-body-of-text-with-a-certain-toleration-for-er).
+Data analysis problem - finding bitmap targets in a bitmap field as described [here on Stack
+Overflow][so-question].
 
-Note: the original code for this task was written before Java 8 was released, so there is code
-that could be refactored to better use newer Java language features such as `try`-with-resources,
+[so-question]:
+  https://stackoverflow.com/questions/14246120/locate-an-ascii-art-image-inside-a-body-of-text-with-a-certain-toleration-for-er
+
+Note: the original code for this task was written before Java 8 was released, so there is code that
+could be refactored to better use newer Java language features such as `try`-with-resources,
 `record`s, pattern-matching, `List.of()`, etc.
 
 ## Problem notes
@@ -52,7 +55,7 @@ then the point to the right is a candidate target with confidence (54-11) / 54 =
 for the point one pixel to the left). If one or more of the `$` pixels happens to get flipped "on"
 by noise, then the confidence figure could be higher.
 
-```
+```text
   ++++++++++$
  ++$       ++$
   ++++++++++$
@@ -111,4 +114,4 @@ would solve it.
 
 If other kinds of targets are needed in the future, then performance will be affected adversely if
 that target image is larger than the current targets (basically the algorithm is O(_AB_), where _A_
-is the area of the scope image,  and _B_ is the total area of the target image bitmaps).
+is the area of the scope image, and _B_ is the total area of the target image bitmaps).

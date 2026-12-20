@@ -9,7 +9,7 @@ Some coding exercise assignments:
 
 ## Build
 
-Each subdirectory is a Gradle subproject of this repo's single multi-project build, sharing the
-root Gradle wrapper (`./gradlew`) and a Java 25 toolchain. Code is formatted with
+Each subdirectory is a Gradle subproject of this repo's single multi-project build, sharing the root
+Gradle wrapper (`./gradlew`) and a Java 25 toolchain. Code is formatted with
 [Spotless](https://github.com/diffplug/spotless) (Google Java Format). CI runs
 `./gradlew spotlessCheck build` on every push and pull request via GitHub Actions.
