@@ -6,8 +6,8 @@ public GitHub repository in my own account, which is why this repository is publ
 
 When run, the application exposes two REST endpoints:
 
-* `POST /purchase/` to store a new purchase transaction in US dollars.
-* `GET /purchase/{id}?country_currency_desc={countryCurrencyDesc}` to retrieve a previously-stored
+- `POST /purchase/` to store a new purchase transaction in US dollars.
+- `GET /purchase/{id}?country_currency_desc={countryCurrencyDesc}` to retrieve a previously-stored
   purchase transaction, with an additional currency conversion from US dollars into the foreign
   currency.
 
@@ -25,7 +25,7 @@ in production by running multiple instances behind a load-balancer.
 The currency exchange rates are provided by a `RatesOfExchangeClient` class that communicates with
 the online "Treasury Reporting Rates of Exchange" dataset via the FiscalData Treasury.gov web API.
 
-#### Caching of the web API
+### Caching of the web API
 
 The default implementation of this (`CachedRatesOfExchangeClient` class) maintains a local in-memory
 cache of the exchange rate data and only calls the web API once a day to check for updates (and only
@@ -39,11 +39,13 @@ database-based scheduler (for example, Quartz) to only download updates from the
 day even when horizontally-scaled. The current implementation will download _n_ updates a day when
 horizontally-scaled to _n_ instances, i.e. each instance maintains its own cache.
 
-#### Justification for the caching strategy
+### Justification for the caching strategy
 
-Reading the
-[Data Dictionary](https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange#dataset-properties),
-the `effective_date` field is the correct one to use for conversion, not `record_date`.
+Reading the [Data Dictionary][data-dictionary], the `effective_date` field is the correct one to use
+for conversion, not `record_date`.
+
+[data-dictionary]:
+  https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange#dataset-properties
 
 A new record with a `record_date` corresponding to the end of the previous quarter, but a later
 `effective_date` can be added to a quarter if the currency shifts by more than 10% within a quarter,
@@ -134,7 +136,7 @@ as a database by the application container).
 5. There are some unexplained large gaps in the data.
    - Example 1: No rates for `St. Lucia` for over 4 years during 2015-03-31 through 2019-09-30.
    - Example 2: Most (`Cyprus` is an exception) eurozone countries are replaced by `Euro Zone` from
-   2022 onwards.
+     2022 onwards.
 6. Some rates seem to have suspicious values at certain times:
    - Example 1: `Lebanon-Pound` has a fixed exchange rate of `1500.0` during 2008-09-30 through
      2023-02-15, but then it changes to `15000.0` during 2023-02-15 through 2023-12-31. (This does
