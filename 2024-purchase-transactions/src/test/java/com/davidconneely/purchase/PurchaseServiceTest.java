@@ -21,13 +21,12 @@ public class PurchaseServiceTest {
   public void testCreate() {
     PurchaseRepository repository = mock(PurchaseRepository.class);
     when(repository.save(any(PurchaseEntity.class)))
-        .thenAnswer(
-            input -> {
-              PurchaseEntity entity = input.getArgument(0);
-              assertEquals(newGoodEntity(), entity);
-              entity.setId(ID_GOOD);
-              return entity;
-            });
+        .thenAnswer(input -> {
+          PurchaseEntity entity = input.getArgument(0);
+          assertEquals(newGoodEntity(), entity);
+          entity.setId(ID_GOOD);
+          return entity;
+        });
     PurchaseConverter converter = mock(PurchaseConverter.class);
     when(converter.entityFromRequest(any(PurchaseRequest.class))).thenCallRealMethod();
     RatesOfExchangeClient client = mock(RatesOfExchangeClient.class);
@@ -42,14 +41,13 @@ public class PurchaseServiceTest {
   public void testGet() {
     PurchaseRepository repository = mock(PurchaseRepository.class);
     when(repository.findById(any(UUID.class)))
-        .thenAnswer(
-            input -> {
-              UUID id = input.getArgument(0);
-              assertEquals(ID_GOOD, id);
-              PurchaseEntity entity = newGoodEntity();
-              entity.setId(id);
-              return Optional.of(entity);
-            });
+        .thenAnswer(input -> {
+          UUID id = input.getArgument(0);
+          assertEquals(ID_GOOD, id);
+          PurchaseEntity entity = newGoodEntity();
+          entity.setId(id);
+          return Optional.of(entity);
+        });
     PurchaseConverter converter = mock(PurchaseConverter.class);
     when(converter.responseFromEntity(any(PurchaseEntity.class), any(BigDecimal.class)))
         .thenCallRealMethod();

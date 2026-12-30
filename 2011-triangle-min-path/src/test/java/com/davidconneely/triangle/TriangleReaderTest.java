@@ -79,11 +79,11 @@ public final class TriangleReaderTest {
     Reader rdr =
         new StringReader(
             """
-                  7 \s
-                  6   3 \s
-                 3   8    5      \s
-                11  2   10   9     \s
-                """);
+              7 \s
+              6   3 \s
+             3   8    5      \s
+            11  2   10   9     \s
+            """);
     TriangleReader tr = new TriangleReader(rdr);
     Triangle t = tr.readTriangle();
     assertEquals(4, t.size());

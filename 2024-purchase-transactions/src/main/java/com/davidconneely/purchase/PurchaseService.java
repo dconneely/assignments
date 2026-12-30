@@ -27,11 +27,10 @@ public class PurchaseService {
   public Optional<PurchaseResponse> get(UUID id, String countryCurrencyDesc) {
     return repository
         .findById(id)
-        .map(
-            entity ->
-                new PurchaseConverter()
-                    .responseFromEntity(
-                        entity,
-                        client.getSingleRate(countryCurrencyDesc, entity.getTransactionDate())));
+        .map(entity ->
+            new PurchaseConverter()
+                .responseFromEntity(
+                    entity,
+                    client.getSingleRate(countryCurrencyDesc, entity.getTransactionDate())));
   }
 }

@@ -116,9 +116,8 @@ public class PurchaseController {
     return ResponseEntity.ok(
         service
             .get(id, countryCurrencyDesc)
-            .orElseThrow(
-                () ->
-                    new PurchaseNotFoundException(
-                        "UUID provided in URI does not correspond to any stored purchase transaction")));
+            .orElseThrow(() ->
+                new PurchaseNotFoundException(
+                    "UUID provided in URI does not correspond to any stored purchase transaction")));
   }
 }
