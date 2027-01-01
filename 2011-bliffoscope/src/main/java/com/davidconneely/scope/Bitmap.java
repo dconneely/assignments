@@ -1,7 +1,7 @@
 package com.davidconneely.scope;
 
 /**
- * Represents a 2D rectangular monochrome bitmap. The data used to initialize the <code>Bitmap
+ * Represents a 2D rectangular monochrome bitmap. The data used to initialise the <code>Bitmap
  * </code> instance should always be an array of arrays of the same width, or otherwise unexpected
  * behaviour can result (usually an <code>UnexpectedShapeException</code> but could be others, such
  * as <code>ArrayIndexOutOfBoundsException</code>).

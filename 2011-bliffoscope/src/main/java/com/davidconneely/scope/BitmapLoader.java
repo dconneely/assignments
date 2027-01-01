@@ -36,7 +36,7 @@ public final class BitmapLoader {
   }
 
   /**
-   * Initialize a <code>Bitmap</code> instance from the resource name provided.
+   * Initialise a <code>Bitmap</code> instance from the resource name provided.
    *
    * <p>Before loading, an absolute resource name is constructed from the given resource name using
    * this algorithm:
@@ -70,7 +70,7 @@ public final class BitmapLoader {
   }
 
   /**
-   * Initialize a <code>Bitmap</code> instance from an <code>InputStream</code> instance.
+   * Initialise a <code>Bitmap</code> instance from an <code>InputStream</code> instance.
    *
    * <p>Assumes the <code>InputStream</code> contains character data encoded as bytes using the
    * given <code>charset</code>.
@@ -84,7 +84,7 @@ public final class BitmapLoader {
   }
 
   /**
-   * Initialize a <code>Bitmap</code> instance from a <code>Reader</code> instance.
+   * Initialise a <code>Bitmap</code> instance from a <code>Reader</code> instance.
    *
    * @throws IOException If an I/O error occurs.
    * @throws UnexpectedShapeException If a line of input data is too short or too long.

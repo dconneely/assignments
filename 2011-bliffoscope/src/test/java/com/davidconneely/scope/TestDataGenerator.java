@@ -28,8 +28,8 @@ final class TestDataGenerator {
   /**
    * Create a <code>Bitmap</code> of the given width and height. It will have had the specified
    * number of starships and torpedoes placed within it, and then noise applied to the resultant
-   * pixels (probabilities for an "off" pixel outside of a target flipping "on" and for an "on"
-   * pixel inside a target's shape flipping "off" can be given separately).
+   * pixels (probabilities for an "off" pixel outside a target flipping "on" and for an "on" pixel
+   * inside a target's shape flipping "off" can be given separately).
    *
    * <p>For testing, we can use a seeded <code>Random</code> random number generator to produce
    * predictable scopes. Note also that the target locations are picked before the noise is applied,

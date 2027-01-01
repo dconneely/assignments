@@ -107,7 +107,7 @@ locations could be checked at once by doing the "AND" of each row of the scope i
 the target image concatenated to form a row with the same width as the scope image.
 
 Currently, the two targets are hardcoded (although it would be trivial to change them as they are
-driven from a Bitmap instance initialized from a resource). Maybe by taking this further and writing
+driven from a Bitmap instance initialised from a resource). Maybe by taking this further and writing
 code that explicitly checked each shape would help (particularly for "sparse" target images)? I
 don't think this would be worth doing unless there is a real problem, and we've checked that this
 would solve it.

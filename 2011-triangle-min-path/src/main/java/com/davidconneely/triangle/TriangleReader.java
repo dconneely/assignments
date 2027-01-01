@@ -23,14 +23,14 @@ public final class TriangleReader {
   private final LineNumberReader rdr;
 
   /**
-   * Initialize from an <code>InputStream</code> instance, using the default charset to read
+   * Initialise from an <code>InputStream</code> instance, using the default charset to read
    * character data from it.
    */
   public TriangleReader(InputStream is) {
     this(new InputStreamReader(is));
   }
 
-  /** Initialize from a <code>Reader</code> instance. */
+  /** Initialise from a <code>Reader</code> instance. */
   TriangleReader(Reader rdr) {
     this.rdr = new LineNumberReader(rdr);
   }

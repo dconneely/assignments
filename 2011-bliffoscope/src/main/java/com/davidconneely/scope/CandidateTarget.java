@@ -14,7 +14,7 @@ public final class CandidateTarget {
   private float confidence;
 
   /**
-   * Create a candidate target initialized with the given parameters.
+   * Create a candidate target initialised with the given parameters.
    *
    * @param type <code>0</code> for a slime torpedo; <code>1</code> for a Rejecto starship.
    * @param midX zero-based column of the midpoint of the object.
@@ -93,8 +93,8 @@ public final class CandidateTarget {
 
   /**
    * Comparator class returned by the <code>confidenceOrder</code> method. This class does not need
-   * to be visible outside of the parent class, since it is just the implementation class returned
-   * by the <code>CandidateTarget.confidenceOrder()</code> method.
+   * to be visible outside the parent class, since it is just the implementation class returned by
+   * the <code>CandidateTarget.confidenceOrder()</code> method.
    */
   private static final class ConfidenceOrder implements Comparator<CandidateTarget> {
     private static final ConfidenceOrder instance = new ConfidenceOrder();
